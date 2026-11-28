@@ -26,7 +26,7 @@ https://github.com/RomuloCSR/biblia-almeida-1911-celular-android-apk/releases/la
 
 ---
 
-Aplicativo Android nativo, leve e **100% offline**, desenvolvido com motor de processamento e atualização ortográfica em **linguagem C pura** (`motor.biblia.c`) integrado via JNI a uma interface limpa em **Kotlin** .
+Aplicativo Android nativo, leve e **100% offline**, desenvolvido com motor de processamento e atualização ortográfica em **linguagem C pura** (kernel em `app/src/main/cpp/kernel/`) integrado via JNI a uma interface limpa em **Kotlin** .
 
 > **Nota editorial:** O conteúdo está em processo contínuo de atualização e pode eventualmente apresentar pequenas falhas ortográficas ou gramaticais. Colabore nos enviando seu feedback pela aba **Issues** deste repositório. Obrigado!   
 
@@ -34,7 +34,7 @@ Aplicativo Android nativo, leve e **100% offline**, desenvolvido com motor de pr
 
 * **Texto Base:** Almeida Revista e Corrigida (ARC-1911, Domínio Público) com **atualização ortográfica e gramatical (Edição 11/2026)**  .
 * **100% Offline e Sem Anúncios:** Todos os 66 livros (Antigo e Novo Testamento) acompanham o aplicativo, sem depender de internet .
-* **Motor Nativo em C (`motor.biblia.c`):** Leitura instantânea de capítulos, limpeza de marcações e atualização ortográfica executadas diretamente em código nativo compilado via Android NDK/CMake .
+* **Kernel Nativo em C (`kernel/biblia_kernel.c`):** Leitura instantânea de capítulos, limpeza de marcações e atualização ortográfica executadas diretamente em código nativo compilado via Android NDK/CMake .
 * **Leitura Confortável e Compartilhamento:** Controle rápido de tamanho de fonte (`A-` / `A+`), seleção de versículos e compartilhamento completo de capítulos com referência e créditos da edição .
 
 ## Instalação Direta no Android (.APK)
@@ -48,12 +48,13 @@ Aplicativo Android nativo, leve e **100% offline**, desenvolvido com motor de pr
 **Sim, 100% seguro.** Este é um projeto independente, gratuito e sem fins lucrativos, publicado em código aberto no **GitHub** (plataforma de referência mundial utilizada por desenvolvedores)   .
 
 * **Por que o Android exibe alerta ao instalar um arquivo `.apk`?** O Android emite um aviso preventivo para qualquer aplicativo que não esteja publicado na loja oficial (Google Play). É um aviso padrão, e não significa que o aplicativo tenha problema.
-* **Transparência total (Código Aberto):** Todo o código-fonte deste aplicativo (`motor.biblia.c`, `native-lib.cpp`, `MainActivity.kt`) e os textos dos 66 livros estão abertos e visíveis nesta página  . Qualquer técnico ou programador pode inspecionar o código e confirmar que não há coleta de dados, rastreamento ou arquivos maliciosos   .
+* **Transparência total (Código Aberto):** Todo o código-fonte deste aplicativo (`kernel/biblia_kernel.c`, `native-lib.cpp`, `MainActivity.kt`) e os textos dos 66 livros estão abertos e visíveis nesta página  . Qualquer técnico ou programador pode inspecionar o código e confirmar que não há coleta de dados, rastreamento ou arquivos maliciosos   .
 
 ## Estrutura do Projeto
 
 * `app/src/main/assets/` — Base textual completa dos 66 livros em Markdown 
-* `app/src/main/cpp/motor.biblia.c` — Núcleo portátil em C (tabelas, parser e ortografia) 
+* `app/src/main/cpp/kernel/` — Kernel da Bíblia em C (`biblia_kernel.c`, `biblia_kernel.h`, tabelas geradas em `gerado/`; detalhes em `LEIAME.md`) 
+* `app/src/main/cpp/CMakeLists.txt` — Compilação da biblioteca nativa (pronta para celulares com páginas de 16 KB, Android 15 ou mais novo) 
 * `app/src/main/cpp/native-lib.cpp` — Ponte JNI entre C/AssetManager e Kotlin 
 * `app/src/main/java/br/com/romulocsr/biblia1911/MainActivity.kt` — Interface Android e navegação 
 * `releases/BibliaAlmeida1911.apk` — Pacote instalável pronto para distribuição 
