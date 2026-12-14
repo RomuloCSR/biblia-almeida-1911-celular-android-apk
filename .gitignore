@@ -9,3 +9,6 @@
 .externalNativeBuild
 .cxx
 /backups_originais
+
+# APK gerado pelo build: a versao publicada fica em Releases, nao no git
+releases/*.apk

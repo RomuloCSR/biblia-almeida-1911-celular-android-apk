@@ -57,7 +57,7 @@ Aplicativo Android nativo, leve e **100% offline**, desenvolvido com motor de pr
 * `app/src/main/cpp/CMakeLists.txt` — Compilação da biblioteca nativa (pronta para celulares com páginas de 16 KB, Android 15 ou mais novo) 
 * `app/src/main/cpp/native-lib.cpp` — Ponte JNI entre C/AssetManager e Kotlin 
 * `app/src/main/java/br/com/romulocsr/biblia1911/MainActivity.kt` — Interface Android e navegação 
-* `releases/BibliaAlmeida1911.apk` — Pacote instalável pronto para distribuição 
+* `releases/` - pasta onde o build grava o APK pronto. O APK não fica no git: a versão publicada está na aba **Releases** do GitHub (é de lá que o botão BAIXAR baixa).
 
 ## Autor, Colaboração e Licença
 
